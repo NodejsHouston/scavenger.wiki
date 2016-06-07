@@ -1,6 +1,8 @@
 **This is a living document of the proposed API routes available or wished to be made available in the server**
 
 
+***
+
 ### Proposed
 
 **POST /register**
@@ -23,5 +25,7 @@ Response Signature
       error: String
     }
     
+
+***
 
 ### Available & Live
