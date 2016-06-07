@@ -2,6 +2,7 @@ User Model
 
     User: {
       id: UUID,
+      leaderboardId,          (Reference to the Leaderboard User.id)
       email: String,
       name: String,           (first and last name will all be 1 label for MVP1)
       password: String,       (hashed)
@@ -22,11 +23,19 @@ Scavenger Model
       start: Date,            (a start date of the scavenger hunt that allows members to enter the competition)
       admins: [String],       (User.id that are allowed to edit/modify or administer the hunt)
       owner: String,          (User.id of the person who created the scavenger hunt)
-      teams: [{
-        id: UUID              (id of this particular team)
-        name: String          (Name of the team)
-        members: [String]     (User.id of the members who are apart of this team)
-        createdDate: Date     (Date this team was formed)
-        
-      }]
+      teams: [{               
+        team: Team UUID,      (Reference to the team)
+        score: Integer        (The score of the team)
+      }],
+      
+    }
+
+Team Model: This ultimately might be merged in with the Leaderboard project.
+
+    Team: {
+      id: UUID,
+      name: String,           (the name of the scavenger hunt)
+      createdDate: Date,      (date this team was created)
+      members: [User UUID],   (Reference to the User)
+      badges: [Badge ID],     (An array of badges the team has earned)
     }
