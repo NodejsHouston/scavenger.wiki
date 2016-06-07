@@ -14,3 +14,7 @@ User Model
 
 
 Scavenger Model
+
+    Scavenger: {
+      
+    }
