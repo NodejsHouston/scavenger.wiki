@@ -9,12 +9,24 @@ User Model
       lastLogin: Date,        (the date of their last login)
       lastUpdatedBy: String,  (User.id of the person who updated the profile last)
       lastUpdated: Date,      (the date of their last profile update)
-      
+      createdDate: Date,      (the date this account was created)
+      createdBy: String       (the User.id of the person who created this account, or SELF)
     }
-
 
 Scavenger Model
 
     Scavenger: {
-      
+      id: UUID,
+      name: String,           (the name of the scavenger hunt)
+      description: String,    (a short description of the scavenger hunt)
+      start: Date,            (a start date of the scavenger hunt that allows members to enter the competition)
+      admins: [String],       (User.id that are allowed to edit/modify or administer the hunt)
+      owner: String,          (User.id of the person who created the scavenger hunt)
+      teams: [{
+        id: UUID              (id of this particular team)
+        name: String          (Name of the team)
+        members: [String]     (User.id of the members who are apart of this team)
+        createdDate: Date     (Date this team was formed)
+        
+      }]
     }
